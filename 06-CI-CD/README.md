@@ -65,3 +65,92 @@ GitHub Actions is a platform for automating development workflows.
 **Q4. What is a CI/CD pipeline?**
 
 It is an automated sequence of steps used to build, test, and deliver software.
+
+
+
+## 8. .NET CI Pipeline with GitHub Actions
+
+### Objective
+
+Automate the restore, build, and test processes of a .NET application using GitHub Actions.
+
+### CI Pipeline Stages
+
+1. Checkout source code.
+2. Install the .NET SDK.
+3. Restore NuGet dependencies.
+4. Build the application.
+5. Run automated tests.
+
+### GitHub Actions Workflow
+
+Create the workflow file:
+
+`.github/workflows/dotnet-ci.yml`
+
+```yaml
+name: .NET CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore Dependencies
+        run: dotnet restore
+
+      - name: Build Application
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Run Tests
+        run: dotnet test --configuration Release --no-build
+```
+
+### Important Commands
+
+| Command | Purpose |
+|---|---|
+| `dotnet restore` | Restore NuGet packages |
+| `dotnet build` | Compile the application |
+| `dotnet test` | Execute automated tests |
+
+### Benefits
+
+- Automated .NET builds.
+- Early detection of compilation errors.
+- Automated test execution.
+- Consistent CI workflow.
+- Better code quality.
+
+### Interview Questions
+
+**Q1. What is dotnet restore?**
+
+It downloads and restores project dependencies.
+
+**Q2. What is dotnet build?**
+
+It compiles a .NET application.
+
+**Q3. What is dotnet test?**
+
+It runs automated tests in a .NET solution.
+
+**Q4. What is a GitHub Actions runner?**
+
+A machine that executes workflow jobs and steps.
