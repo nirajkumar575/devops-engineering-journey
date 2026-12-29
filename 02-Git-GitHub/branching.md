@@ -152,3 +152,63 @@ Use `git status`.
 **Q4. How do you complete a merge after resolving conflicts?**
 
 Stage the resolved files and complete the merge as indicated by Git.
+
+
+
+## 7. Practical Git Merge Conflict
+
+### What is a Merge Conflict?
+
+A merge conflict happens when two branches contain different changes to the same part of a file, and Git cannot automatically decide which change to keep.
+
+### Steps to Create a Merge Conflict
+
+1. Create a feature branch.
+2. Modify the same file in both branches.
+3. Commit changes in both branches.
+4. Merge the feature branch into main.
+5. Resolve the conflict manually.
+
+### Conflict Markers
+
+Git displays conflict markers like these:
+
+```text
+<<<<<<< HEAD
+Main branch content
+=======
+Feature branch content
+>>>>>>> feature-update
+```
+
+### Resolve a Conflict
+
+1. Open the conflicted file.
+2. Choose the correct content or combine both changes.
+3. Remove all conflict markers.
+4. Save the file.
+5. Stage the resolved file.
+6. Complete the merge commit.
+
+### Commands
+
+```bash
+git status
+git diff
+git add README.md
+git commit -m "Resolve merge conflict"
+```
+
+### Interview Questions
+
+**Q1. What causes a Git merge conflict?**
+
+Conflicting changes to the same part of a file.
+
+**Q2. How do you identify conflicted files?**
+
+Use `git status`.
+
+**Q3. Can Git automatically resolve every conflict?**
+
+No. Some conflicts require manual resolution.
