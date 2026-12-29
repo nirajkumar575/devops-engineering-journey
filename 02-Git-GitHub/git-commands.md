@@ -136,3 +136,46 @@ It fetches and integrates changes from a remote repository.
 **Q5. What is git remote?**
 
 It manages connections to remote repositories.
+
+
+
+## 9. Connect Local Repository to GitHub
+
+### Step 1: Add Remote Repository
+
+```bash
+git remote add origin https://github.com/USERNAME/git-practice.git
+```
+
+### Step 2: Check Remote URL
+
+```bash
+git remote -v
+```
+
+### Step 3: Rename Branch to Main
+
+```bash
+git branch -M main
+```
+
+### Step 4: Push Code to GitHub
+
+```bash
+git push -u origin main
+```
+
+### Important Concepts
+
+- Remote: A connection to a repository hosted on another server.
+- Origin: The default name commonly used for the remote repository.
+- Push: Uploads local commits to GitHub.
+- Main: The primary branch of a repository.
+
+### Best Practices
+
+1. Use meaningful repository names.
+2. Never upload passwords or access tokens.
+3. Verify the remote URL before pushing.
+4. Use SSH or secure HTTPS authentication.
+
