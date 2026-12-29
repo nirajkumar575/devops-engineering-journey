@@ -182,3 +182,81 @@ Automate the build process of an ASP.NET Core application using GitHub Actions.
 - Early detection of compilation errors.
 - Consistent build environment.
 - Reduced manual effort.
+
+
+## 10. Automated Testing with .NET and GitHub Actions
+
+### What is Automated Testing?
+
+Automated testing is the process of executing software tests automatically to verify that an application works as expected.
+
+### Types of .NET Testing
+
+| Testing Type | Purpose |
+|---|---|
+| Unit Testing | Tests individual methods or components |
+| Integration Testing | Tests interactions between components |
+| Functional Testing | Tests application functionality |
+| Regression Testing | Checks whether existing features still work |
+
+### Popular .NET Testing Frameworks
+
+- xUnit
+- NUnit
+- MSTest
+
+### Important .NET Testing Commands
+
+```bash
+# Create an xUnit test project
+dotnet new xunit -n AspNetCoreEmpty.Tests
+
+# Restore dependencies
+dotnet restore
+
+# Build solution
+dotnet build --configuration Release
+
+# Run automated tests
+dotnet test --configuration Release
+
+# Run tests with detailed output
+dotnet test --verbosity normal
+```
+
+### GitHub Actions Testing Workflow
+
+A typical .NET CI pipeline performs these steps:
+
+1. Checkout source code.
+2. Setup .NET SDK.
+3. Restore dependencies.
+4. Build the application.
+5. Execute automated tests.
+6. Report success or failure.
+
+### Benefits
+
+- Detects bugs early.
+- Improves application quality.
+- Reduces manual testing.
+- Prevents regressions.
+- Supports reliable software delivery.
+
+### Interview Questions
+
+**Q1. What is Unit Testing?**
+
+Unit testing verifies individual units of code independently.
+
+**Q2. What is xUnit?**
+
+xUnit is a popular open-source testing framework for .NET applications.
+
+**Q3. Which command runs .NET tests?**
+
+`dotnet test`
+
+**Q4. Why do we use automated testing in CI/CD?**
+
+To detect defects automatically before application deployment.
