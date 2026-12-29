@@ -154,3 +154,31 @@ It runs automated tests in a .NET solution.
 **Q4. What is a GitHub Actions runner?**
 
 A machine that executes workflow jobs and steps.
+
+
+
+## 9. ASP.NET Core .NET 8 CI Pipeline
+
+### Objective
+
+Automate the build process of an ASP.NET Core application using GitHub Actions.
+
+### Pipeline Stages
+
+1. Checkout source code.
+2. Install .NET 8 SDK.
+3. Restore NuGet dependencies.
+4. Build the application in Release configuration.
+
+### Trigger Events
+
+- Push to main branch.
+- Pull request targeting main.
+- Manual workflow execution.
+
+### Benefits
+
+- Automatic application builds.
+- Early detection of compilation errors.
+- Consistent build environment.
+- Reduced manual effort.
