@@ -212,3 +212,46 @@ Use `git status`.
 **Q3. Can Git automatically resolve every conflict?**
 
 No. Some conflicts require manual resolution.
+
+
+
+## 8. Resolving Git Merge Conflicts
+
+### Conflict Resolution Workflow
+
+1. Check conflict status using `git status`.
+2. Open the conflicted file.
+3. Review changes from both branches.
+4. Select or combine the correct content.
+5. Remove Git conflict markers.
+6. Stage the resolved file using `git add`.
+7. Complete the merge using `git commit`.
+
+### Example
+
+Before resolution:
+
+```text
+<<<<<<< HEAD
+Main branch content
+=======
+Feature branch content
+>>>>>>> feature-update
+```
+
+After resolution:
+
+```text
+Main branch and feature branch changes combined.
+```
+
+### Verification Commands
+
+```bash
+git status
+git log --oneline --graph --all
+```
+
+### Important Note
+
+Always review and test the resolved code before merging it into the production branch.
