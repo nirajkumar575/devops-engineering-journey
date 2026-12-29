@@ -79,3 +79,76 @@ The primary branch of a repository, commonly named `main`.
 **Q5. What is a merge conflict?**
 
 A merge conflict occurs when Git cannot automatically combine changes from different branches.
+
+
+
+## 6. Git Merge and Merge Conflicts
+
+### What is Git Merge?
+
+Git merge combines changes from one branch into another branch.
+
+### Basic Merge Commands
+
+```bash
+# Check current branch
+git branch
+
+# Switch to main
+git switch main
+
+# Merge feature branch
+git merge feature-login
+
+# Delete merged branch
+git branch -d feature-login
+```
+
+### What is a Merge Conflict?
+
+A merge conflict occurs when Git cannot automatically combine changes from different branches, usually because the same part of a file has been modified differently.
+
+### How to Resolve a Merge Conflict
+
+1. Run `git status` to identify conflicted files.
+2. Open the conflicted file.
+3. Review both versions of the changes.
+4. Edit the file and keep the correct content.
+5. Remove conflict markers.
+6. Stage the resolved file.
+7. Commit the merge resolution if required.
+
+### Useful Commands
+
+```bash
+git status
+git diff
+git add filename
+git commit -m "Resolve merge conflict"
+```
+
+### Best Practices
+
+- Pull the latest changes before merging.
+- Review code before merging.
+- Resolve conflicts carefully.
+- Test the application after merging.
+- Use pull requests for team collaboration.
+
+### Interview Questions
+
+**Q1. What is Git Merge?**
+
+It combines changes from one branch into another.
+
+**Q2. What is a merge conflict?**
+
+It occurs when Git cannot automatically combine conflicting changes.
+
+**Q3. How do you check merge conflicts?**
+
+Use `git status`.
+
+**Q4. How do you complete a merge after resolving conflicts?**
+
+Stage the resolved files and complete the merge as indicated by Git.
