@@ -76,6 +76,59 @@ It saves staged changes in local repository history.
 
 It uploads local commits to a remote repository.
 
+## 8. First Git Commit – Practical Example
+
+### Step 1: Create a Project File
+
+```bash
+echo "# Git Practice Project" > README.md
+```
+
+### Step 2: Check Repository Status
+
+```bash
+git status
+```
+
+### Step 3: Stage the File
+
+```bash
+git add README.md
+```
+
+### Step 4: Verify Staged Changes
+
+```bash
+git status
+```
+
+### Step 5: Create First Commit
+
+```bash
+git commit -m "Add initial README file"
+```
+
+### Step 6: View Commit History
+
+```bash
+git log --oneline
+```
+
+### Important Concepts
+
+- Working Directory: Where project files are created or modified.
+- Staging Area: Where changes are prepared for commit.
+- Commit: A saved snapshot in Git history.
+- Git Log: Displays previous commits.
+
+### Interview Question
+
+**Q. What are the three main areas in Git?**
+
+1. Working Directory
+2. Staging Area
+3. Git Repository
+
 **Q4. What is git pull?**
 
 It fetches and integrates changes from a remote repository.
