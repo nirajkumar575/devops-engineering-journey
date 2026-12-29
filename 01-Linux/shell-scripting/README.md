@@ -265,6 +265,90 @@ tar -tzf ~/backups/backup_*.tar.gz
 - Logging and error handling.
 - Backup verification.
 
+
+
+
+## 8. Cron Jobs and Task Scheduling
+
+### What is Cron?
+
+Cron is a time-based job scheduler in Linux. It allows administrators to execute commands and scripts automatically at scheduled intervals.
+
+### Common Cron Commands
+
+| Command | Description |
+|---|---|
+| `crontab -l` | List current user's cron jobs |
+| `crontab -e` | Edit cron jobs |
+| `crontab -r` | Remove all cron jobs |
+| `systemctl status cron` | Check cron service status |
+
+### Cron Syntax
+
+```bash
+* * * * * command
+```
+
+The five fields represent:
+
+| Field | Meaning |
+|---|---|
+| 1st `*` | Minute (0–59) |
+| 2nd `*` | Hour (0–23) |
+| 3rd `*` | Day of month (1–31) |
+| 4th `*` | Month (1–12) |
+| 5th `*` | Day of week (0–7) |
+
+### Cron Job Examples
+
+```bash
+# Run every minute
+* * * * * echo "Cron is running" >> ~/cron.log
+
+# Run every day at 2:00 AM
+0 2 * * * /home/niraj/devops-lab/backup.sh
+
+# Run every Sunday at midnight
+0 0 * * 0 echo "Weekly task executed" >> ~/weekly.log
+
+# Run every hour
+0 * * * * echo "Hourly task executed" >> ~/hourly.log
+```
+
+### DevOps Use Cases
+
+- Automated application backups.
+- Log cleanup and rotation.
+- Scheduled health checks.
+- Database backup scheduling.
+- Automated maintenance tasks.
+
+### Best Practices
+
+1. Use absolute paths in cron jobs.
+2. Redirect output to log files.
+3. Test scripts manually before scheduling.
+4. Avoid scheduling duplicate jobs.
+5. Monitor cron execution logs.
+
+### Interview Questions
+
+**Q1. What is Cron in Linux?**
+
+Cron is a time-based job scheduler used to automate repetitive tasks.
+
+**Q2. Which command edits cron jobs?**
+
+`crontab -e`
+
+**Q3. How do you list scheduled cron jobs?**
+
+`crontab -l`
+
+**Q4. What does `0 2 * * *` mean?**
+
+It runs a task every day at 2:00 AM.
+
 **Q4. What is an exit status?**
 
 It indicates whether a command succeeded or failed. Usually 0 means success and non-zero means failure.
