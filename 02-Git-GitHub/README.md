@@ -90,3 +90,73 @@ A repository stores project files and their version history.
 **Q5. Which command displays commit history?**
 
 `git log --oneline`
+
+
+
+
+## 4. Pull Requests and Code Reviews
+
+### What is a Pull Request?
+
+A Pull Request (PR) is a GitHub feature that allows developers to propose changes from one branch into another branch.
+
+### Pull Request Workflow
+
+1. Create a feature branch.
+2. Make code changes.
+3. Commit changes.
+4. Push the feature branch to GitHub.
+5. Create a Pull Request.
+6. Request a code review.
+7. Address review comments.
+8. Merge the Pull Request.
+
+### Important Git Commands
+
+```bash
+# Create a feature branch
+git switch -c feature-update
+
+# Make changes and stage files
+git add .
+
+# Commit changes
+git commit -m "Add feature update"
+
+# Push feature branch
+git push -u origin feature-update
+```
+
+### Code Review
+
+Code review is the process of examining code changes before merging them into the main branch.
+
+### Benefits of Pull Requests
+
+- Better code quality.
+- Team collaboration.
+- Early bug detection.
+- Controlled code integration.
+- Documented development history.
+
+### DevOps Best Practices
+
+1. Protect the main branch.
+2. Require code reviews for important changes.
+3. Use meaningful Pull Request titles.
+4. Test changes before merging.
+5. Never expose secrets in pull requests.
+
+### Interview Questions
+
+**Q1. What is a Pull Request?**
+
+A Pull Request proposes changes from one branch to another.
+
+**Q2. What is Code Review?**
+
+Code Review is the process of checking code changes for quality, correctness, and maintainability.
+
+**Q3. Why are Pull Requests important?**
+
+They support collaboration, code quality, and controlled merging.
