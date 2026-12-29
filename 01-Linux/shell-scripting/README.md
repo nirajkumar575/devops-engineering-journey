@@ -177,6 +177,94 @@ It specifies Bash as the interpreter for the script.
 
 A variable stores data that can be used in a script.
 
+
+# Automated Linux Backup Script
+
+## Project Overview
+
+This project demonstrates how to automate Linux directory backups using Bash scripting.
+
+## Objectives
+
+- Automate directory backups.
+- Create timestamp-based backup files.
+- Compress backup data.
+- Check backup execution status.
+- Maintain backup logs.
+
+## Technologies
+
+- Linux Ubuntu
+- Bash Shell Scripting
+- tar
+- date
+- gzip
+
+## Backup Script
+
+File: `backup.sh`
+
+```bash
+#!/bin/bash
+
+set -Eeuo pipefail
+
+SOURCE_DIR="$HOME/devops-lab"
+BACKUP_DIR="$HOME/backups"
+LOG_FILE="$BACKUP_DIR/backup.log"
+TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
+BACKUP_FILE="$BACKUP_DIR/backup_$TIMESTAMP.tar.gz"
+
+mkdir -p "$BACKUP_DIR"
+
+echo "Starting backup: $(date)" | tee -a "$LOG_FILE"
+
+if [ ! -d "$SOURCE_DIR" ]; then
+    echo "ERROR: Source directory not found" | tee -a "$LOG_FILE"
+    exit 1
+fi
+
+tar -czf "$BACKUP_FILE" -C "$(dirname "$SOURCE_DIR")" "$(basename "$SOURCE_DIR")"
+
+echo "Backup completed: $BACKUP_FILE" | tee -a "$LOG_FILE"
+echo "Backup process finished successfully" | tee -a "$LOG_FILE"
+```
+
+## How to Execute
+
+```bash
+chmod +x backup.sh
+./backup.sh
+```
+
+## Verify Backup
+
+```bash
+ls -lh ~/backups/
+```
+
+## Verify Backup Contents
+
+```bash
+tar -tzf ~/backups/backup_*.tar.gz
+```
+
+## Real-World DevOps Applications
+
+- Application backup automation.
+- Configuration backup.
+- Database backup workflows.
+- Disaster recovery preparation.
+- Scheduled backup using cron.
+
+## Learning Outcomes
+
+- Bash automation.
+- Linux directory management.
+- Archive and compression.
+- Logging and error handling.
+- Backup verification.
+
 **Q4. What is an exit status?**
 
 It indicates whether a command succeeded or failed. Usually 0 means success and non-zero means failure.
