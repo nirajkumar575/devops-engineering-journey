@@ -1,0 +1,617 @@
+# Kubernetes Troubleshooting
+
+## 1. Introduction
+
+Kubernetes Troubleshooting is the process of identifying, diagnosing, and resolving problems in Kubernetes clusters, Pods, Deployments, Services, and applications.
+
+DevOps Engineers use Kubernetes troubleshooting techniques to maintain application availability and reliability.
+
+Common Kubernetes issues include:
+
+- Pods stuck in Pending state.
+- Containers restarting repeatedly.
+- ImagePullBackOff errors.
+- Services not reaching Pods.
+- Application startup failures.
+- Resource exhaustion.
+- Node failures.
+- Storage mounting problems.
+
+## 2. Basic Troubleshooting Commands
+
+### Check Cluster Information
+
+```bash
+kubectl cluster-info
+```
+
+### Check Nodes
+
+```bash
+kubectl get nodes
+```
+
+### Check All Pods
+
+```bash
+kubectl get pods -A
+```
+
+### Check Deployments
+
+```bash
+kubectl get deployments -A
+```
+
+### Check Services
+
+```bash
+kubectl get services -A
+```
+
+### Check Namespaces
+
+```bash
+kubectl get namespaces
+```
+
+These commands provide an initial overview of the cluster.
+
+## 3. Troubleshooting Pod Issues
+
+### Step 1: Check Pod Status
+
+```bash
+kubectl get pods
+```
+
+### Step 2: Get Detailed Pod Information
+
+```bash
+kubectl describe pod POD_NAME
+```
+
+Replace `POD_NAME` with the actual Pod name.
+
+### Step 3: Check Container Logs
+
+```bash
+kubectl logs POD_NAME
+```
+
+### Step 4: Check Previous Container Logs
+
+```bash
+kubectl logs POD_NAME --previous
+```
+
+This is useful when a container has restarted and the previous container instance has terminated.
+
+## 4. Common Kubernetes Pod Errors
+
+### 4.1 Pending
+
+**Meaning:**
+
+A Pod is waiting to be scheduled or its required resources are not available.
+
+Possible causes:
+
+- Insufficient CPU or memory.
+- Node selector mismatch.
+- Taints and tolerations mismatch.
+- PersistentVolumeClaim not bound.
+- No suitable node available.
+
+Troubleshooting:
+
+```bash
+kubectl describe pod POD_NAME
+kubectl get nodes
+kubectl get events --sort-by=.metadata.creationTimestamp
+```
+
+Solutions:
+
+- Check available node resources.
+- Verify node selectors.
+- Check taints and tolerations.
+- Verify PVC status.
+- Review Pod scheduling requirements.
+
+### 4.2 ImagePullBackOff
+
+**Meaning:**
+
+Kubernetes cannot download the required container image.
+
+Possible causes:
+
+- Incorrect image name.
+- Incorrect image tag.
+- Private registry authentication failure.
+- Image does not exist.
+- Registry connectivity issues.
+
+Troubleshooting:
+
+```bash
+kubectl describe pod POD_NAME
+```
+
+Check the image configuration:
+
+```bash
+kubectl get pod POD_NAME -o yaml
+```
+
+Solutions:
+
+- Verify the image name and tag.
+- Confirm the image exists in the registry.
+- Configure the correct imagePullSecret.
+- Check registry permissions and connectivity.
+
+### 4.3 CrashLoopBackOff
+
+**Meaning:**
+
+A container repeatedly starts, crashes, and gets restarted. Kubernetes increases the delay between restart attempts.
+
+Possible causes:
+
+- Application startup error.
+- Incorrect environment variables.
+- Missing configuration.
+- Database connection failure.
+- Incorrect startup command.
+- Application process exits unexpectedly.
+
+Troubleshooting:
+
+```bash
+kubectl get pods
+kubectl describe pod POD_NAME
+kubectl logs POD_NAME
+kubectl logs POD_NAME --previous
+```
+
+Solutions:
+
+- Check application logs.
+- Verify environment variables.
+- Validate ConfigMaps and Secrets.
+- Check application dependencies.
+- Verify container startup commands.
+
+### 4.4 OOMKilled
+
+**Meaning:**
+
+A container was terminated because it exceeded its available memory limit.
+
+Troubleshooting:
+
+```bash
+kubectl describe pod POD_NAME
+```
+
+Check resource configuration:
+
+```bash
+kubectl get pod POD_NAME -o yaml
+```
+
+Solutions:
+
+- Analyze application memory consumption.
+- Fix memory leaks.
+- Review memory requests and limits.
+- Increase memory limits when justified.
+- Optimize application performance.
+
+### 4.5 ErrImagePull
+
+**Meaning:**
+
+Kubernetes encountered an error while pulling a container image.
+
+Unlike ImagePullBackOff, this indicates the initial image pull failure.
+
+Check:
+
+```bash
+kubectl describe pod POD_NAME
+```
+
+Verify registry access, image name, tag, and authentication.
+
+## 5. Troubleshooting Deployment Issues
+
+Check deployments:
+
+```bash
+kubectl get deployments
+```
+
+Describe a deployment:
+
+```bash
+kubectl describe deployment DEPLOYMENT_NAME
+```
+
+Check rollout status:
+
+```bash
+kubectl rollout status deployment/DEPLOYMENT_NAME
+```
+
+Check rollout history:
+
+```bash
+kubectl rollout history deployment/DEPLOYMENT_NAME
+```
+
+Restart a deployment:
+
+```bash
+kubectl rollout restart deployment/DEPLOYMENT_NAME
+```
+
+Rollback a deployment:
+
+```bash
+kubectl rollout undo deployment/DEPLOYMENT_NAME
+```
+
+Use rollback only after checking the deployment history and understanding the impact.
+
+## 6. Troubleshooting Service and Networking Issues
+
+A Service may not route traffic correctly if its selector does not match the labels on the target Pods.
+
+Check Services:
+
+```bash
+kubectl get services
+```
+
+Describe a Service:
+
+```bash
+kubectl describe service SERVICE_NAME
+```
+
+Check Service endpoints:
+
+```bash
+kubectl get endpoints SERVICE_NAME
+```
+
+For newer Kubernetes workflows, inspect EndpointSlices:
+
+```bash
+kubectl get endpointslices
+```
+
+Check Pod labels:
+
+```bash
+kubectl get pods --show-labels
+```
+
+Possible causes:
+
+- Incorrect Service selector.
+- Incorrect targetPort.
+- Pods are not Ready.
+- Network Policy blocks traffic.
+- Application is listening on the wrong port.
+
+Solutions:
+
+- Match Service selectors with Pod labels.
+- Verify container ports and targetPort.
+- Check readiness probes.
+- Review Network Policies.
+- Test connectivity from inside the cluster.
+
+## 7. Troubleshooting Node Issues
+
+Check node status:
+
+```bash
+kubectl get nodes
+```
+
+Describe a node:
+
+```bash
+kubectl describe node NODE_NAME
+```
+
+Check resource usage when Metrics Server is available:
+
+```bash
+kubectl top nodes
+```
+
+Check Pod resource usage:
+
+```bash
+kubectl top pods -A
+```
+
+Common node problems:
+
+- NotReady status.
+- High CPU usage.
+- High memory usage.
+- Disk pressure.
+- Network problems.
+- Kubelet issues.
+
+Possible solutions:
+
+- Check node resource availability.
+- Review node conditions.
+- Inspect kubelet and system logs.
+- Investigate disk and network problems.
+- Replace or repair unhealthy nodes.
+
+## 8. Troubleshooting Storage Issues
+
+Check PersistentVolumeClaims:
+
+```bash
+kubectl get pvc
+```
+
+Check PersistentVolumes:
+
+```bash
+kubectl get pv
+```
+
+Describe a PVC:
+
+```bash
+kubectl describe pvc PVC_NAME
+```
+
+Common storage problems:
+
+- PVC stuck in Pending.
+- No matching StorageClass.
+- PersistentVolume unavailable.
+- Access mode mismatch.
+- Volume mount failure.
+- Storage capacity exhausted.
+
+Solutions:
+
+- Verify StorageClass configuration.
+- Check PV and PVC capacity.
+- Verify access modes.
+- Inspect storage provisioner events.
+- Check cloud storage permissions and availability.
+
+## 9. Kubernetes Events
+
+Events provide information about important cluster activities and errors.
+
+Check events:
+
+```bash
+kubectl get events
+```
+
+Sort events by creation timestamp:
+
+```bash
+kubectl get events --sort-by=.metadata.creationTimestamp
+```
+
+Check events in a namespace:
+
+```bash
+kubectl get events -n NAMESPACE_NAME
+```
+
+Events can help identify:
+
+- Scheduling failures.
+- Image pull failures.
+- Container restarts.
+- Volume mounting problems.
+- Failed health checks.
+
+Note: Events have a limited retention period. Use centralized logging and monitoring for long-term investigation.
+
+## 10. Troubleshooting Inside a Container
+
+Execute a command inside a running container:
+
+```bash
+kubectl exec -it POD_NAME -- sh
+```
+
+If the container has Bash installed:
+
+```bash
+kubectl exec -it POD_NAME -- bash
+```
+
+Check running processes:
+
+```bash
+ps aux
+```
+
+Check environment variables:
+
+```bash
+printenv
+```
+
+Test application connectivity using available tools such as `curl` or `wget`.
+
+Note: Minimal container images may not include diagnostic utilities. Avoid installing debugging tools directly into production containers.
+
+## 11. Kubernetes Debugging Tools
+
+Useful troubleshooting tools include:
+
+- `kubectl`: Main Kubernetes command-line tool.
+- `kubectl describe`: Detailed resource information.
+- `kubectl logs`: Container logs.
+- `kubectl exec`: Execute commands inside containers.
+- `kubectl debug`: Create debugging containers or Pods.
+- Prometheus: Metrics monitoring.
+- Grafana: Metrics visualization.
+- Lens: Kubernetes cluster management interface.
+- K9s: Terminal-based Kubernetes management tool.
+
+## 12. General Troubleshooting Workflow
+
+Follow this process when an application is not working:
+
+1. Check cluster health.
+2. Check node status.
+3. Check Pod status.
+4. Describe the affected Pod.
+5. Review container logs.
+6. Check recent events.
+7. Verify deployment configuration.
+8. Check Services and networking.
+9. Check storage and resource limits.
+10. Apply a fix and verify application health.
+
+## 13. Real-World DevOps Scenario
+
+**Scenario:** A production application is unavailable because its Pods are continuously restarting.
+
+Troubleshooting process:
+
+**Step 1: Check Pods**
+
+```bash
+kubectl get pods
+```
+
+**Step 2: Identify the failing Pod**
+
+```bash
+kubectl describe pod POD_NAME
+```
+
+**Step 3: Check current logs**
+
+```bash
+kubectl logs POD_NAME
+```
+
+**Step 4: Check previous logs**
+
+```bash
+kubectl logs POD_NAME --previous
+```
+
+**Step 5: Identify the root cause**
+
+Suppose the logs show that the application cannot connect to its database.
+
+**Step 6: Verify configuration**
+
+Check the database hostname, credentials, Secret references, and network connectivity without exposing sensitive values.
+
+**Step 7: Fix and verify**
+
+After correcting the configuration:
+
+```bash
+kubectl rollout restart deployment/DEPLOYMENT_NAME
+```
+
+Verify:
+
+```bash
+kubectl rollout status deployment/DEPLOYMENT_NAME
+kubectl get pods
+```
+
+The application should become healthy once the root cause is resolved.
+
+## 14. Troubleshooting Best Practices
+
+- Always identify the root cause before applying a fix.
+- Check logs before restarting containers.
+- Avoid deleting Pods without understanding the impact.
+- Use readiness and liveness probes correctly.
+- Monitor CPU and memory usage.
+- Review events regularly.
+- Keep application logs centralized.
+- Use version control for Kubernetes manifests.
+- Document production incidents and resolutions.
+- Verify application health after every fix.
+
+## 15. Interview Questions
+
+**Q1. What is CrashLoopBackOff?**
+
+It indicates that a container repeatedly crashes and Kubernetes is waiting before attempting another restart.
+
+**Q2. What is ImagePullBackOff?**
+
+It indicates that Kubernetes cannot pull the required container image and is retrying after a delay.
+
+**Q3. How do you check Pod logs?**
+
+```bash
+kubectl logs POD_NAME
+```
+
+**Q4. How do you check previous container logs?**
+
+```bash
+kubectl logs POD_NAME --previous
+```
+
+**Q5. What does OOMKilled mean?**
+
+It means a container was terminated because it exceeded its memory limit or was killed due to memory pressure.
+
+**Q6. How do you troubleshoot a Pending Pod?**
+
+Use `kubectl describe pod` and inspect scheduling events, node resources, taints, selectors, and PVC status.
+
+**Q7. How do you check Kubernetes node health?**
+
+```bash
+kubectl get nodes
+kubectl describe node NODE_NAME
+```
+
+**Q8. How do you rollback a deployment?**
+
+```bash
+kubectl rollout undo deployment/DEPLOYMENT_NAME
+```
+
+**Q9. How do you check Kubernetes events?**
+
+```bash
+kubectl get events --sort-by=.metadata.creationTimestamp
+```
+
+**Q10. What is the first step in production troubleshooting?**
+
+Identify the affected component, inspect its status, and collect evidence before making changes.
+
+## 16. Conclusion
+
+Kubernetes troubleshooting is an essential DevOps skill.
+
+A good DevOps Engineer should understand Pod failures, deployment problems, networking issues, storage errors, node health, and application logs.
+
+Systematic troubleshooting helps resolve incidents faster and maintain production application availability.
