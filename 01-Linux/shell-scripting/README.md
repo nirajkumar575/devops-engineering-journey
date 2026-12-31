@@ -1,358 +1,212 @@
+# Linux Shell Scripting Projects
 
-# Linux Shell Scripting (Bash)
+A collection of practical Bash Shell Scripting projects focused on Linux Administration, Automation, Monitoring, and DevOps Engineering.
 
-Bash scripting is used to automate repetitive Linux administration and DevOps tasks.
+These projects are developed as part of my DevOps Engineering learning journey.
 
-## 1. What is Bash?
+## About This Repository
 
-Bash stands for Bourne Again Shell.
+The purpose of this repository is to develop practical Linux automation skills using Bash Shell Scripting.
 
-It is a command-line interpreter and scripting language used in Linux.
+Each project demonstrates real-world Linux administration and automation tasks.
 
-## 2. Check Bash Version
+## Projects
 
-```bash
-bash --version
-```
+| No. | Project | Description |
+|---|---|---|
+| 01 | Server Health Monitoring | Monitor system health, memory, disk, CPU load, and processes. |
+| 02 | Automated Backup | Create timestamped compressed backups of directories. |
+| 03 | User Management | Create, delete, and list Linux users. |
+| 04 | Log Monitoring | Search system logs for errors, failures, and warnings. |
+| 05 | Disk Space Alert | Monitor disk usage and generate threshold-based warnings. |
+| 06 | Application Deployment | Automate Git code updates and optional .NET publishing. |
 
-## 3. Create Your First Bash Script
+## Project Details
 
-Create a file:
+### 01. Server Health Monitoring
 
-```bash
-touch hello.sh
-```
+**File:** `01-server-health-monitoring.sh`
 
-Add the following code:
+Features:
+- Display hostname and current user.
+- Check system uptime.
+- Monitor memory usage.
+- Display disk usage.
+- Check CPU load.
+- Display top memory-consuming processes.
 
-```bash
-#!/bin/bash
-
-echo "Hello, DevOps Engineer!"
-echo "Welcome to Linux Shell Scripting"
-```
-
-## 4. Execute a Bash Script
-
-Give execute permission:
-
-```bash
-chmod +x hello.sh
-```
-
-Run the script:
+Run:
 
 ```bash
-./hello.sh
+bash 01-server-health-monitoring.sh
 ```
 
-Alternative:
+### 02. Automated Backup
+
+**File:** `02-automated-backup.sh`
+
+Features:
+- Create compressed `.tar.gz` backups.
+- Generate timestamp-based backup filenames.
+- Check source directory availability.
+- Store backups in a dedicated directory.
+- Display backup file size.
+
+Run:
 
 ```bash
-bash hello.sh
+bash 02-automated-backup.sh
 ```
 
-## 5. Variables
-
-Variables store values.
+Custom source directory:
 
 ```bash
-#!/bin/bash
-
-NAME="Niraj"
-ROLE="DevOps Engineer"
-
-echo "My name is $NAME"
-echo "My goal is to become a $ROLE"
+bash 02-automated-backup.sh /path/to/source
 ```
 
-## 6. User Input
+### 03. User Management
+
+**File:** `03-user-management.sh`
+
+Features:
+- Create Linux users.
+- Delete Linux users.
+- List existing users.
+- Check whether a user already exists.
+- Validate usernames.
+
+Run:
 
 ```bash
-#!/bin/bash
-
-echo "Enter your name:"
-read NAME
-
-echo "Welcome, $NAME"
+sudo bash 03-user-management.sh
 ```
 
-## 7. Conditional Statements
+Note: User creation and deletion require appropriate Linux privileges. Protected accounts are excluded from deletion.
+
+### 04. Log Monitoring
+
+**File:** `04-log-monitoring.sh`
+
+Features:
+- Search logs for ERROR messages.
+- Identify FAILED operations.
+- Find CRITICAL events.
+- Identify WARNING messages.
+- Display recent matching entries.
+- Count matching log messages.
+
+Run:
 
 ```bash
-#!/bin/bash
-
-read -p "Enter a number: " NUMBER
-
-if [ "$NUMBER" -gt 10 ]; then
-    echo "Number is greater than 10"
-else
-    echo "Number is 10 or less"
-fi
+bash 04-log-monitoring.sh
 ```
 
-## 8. Loops
-
-### For Loop
+Custom log file:
 
 ```bash
-#!/bin/bash
-
-for i in 1 2 3 4 5
-do
-    echo "Number: $i"
-done
+bash 04-log-monitoring.sh sample.log
 ```
 
-### While Loop
+### 05. Disk Space Alert
+
+**File:** `05-disk-space-alert.sh`
+
+Features:
+- Display mounted filesystem information.
+- Check root filesystem usage.
+- Compare disk usage against an 80% threshold.
+- Generate a warning when usage reaches the threshold.
+
+Run:
 
 ```bash
-#!/bin/bash
-
-COUNT=1
-
-while [ "$COUNT" -le 5 ]
-do
-    echo "$COUNT"
-    COUNT=$((COUNT + 1))
-done
+bash 05-disk-space-alert.sh
 ```
 
-## 9. Functions
+### 06. Application Deployment
+
+**File:** `06-application-deployment.sh`
+
+Features:
+- Verify Git installation.
+- Check application Git repository.
+- Pull latest code from the main branch.
+- Perform optional .NET publishing when a project is detected.
+
+Run:
 
 ```bash
-#!/bin/bash
-
-greet() {
-    echo "Welcome to DevOps Learning"
-}
-
-greet
+bash 06-application-deployment.sh /path/to/application
 ```
 
-## 10. Exit Status
+Note: This learning script updates application code and optionally publishes a .NET application. It does not configure production hosting or restart a running application service.
 
-```bash
-#!/bin/bash
+## Technologies Used
 
-mkdir test-folder
-
-if [ $? -eq 0 ]; then
-    echo "Directory created successfully"
-else
-    echo "Directory creation failed"
-fi
-```
-
-## 11. Important Bash Best Practices
-
-- Use meaningful variable names.
-- Quote variables when appropriate.
-- Validate user inputs.
-- Check command exit status.
-- Use proper error handling.
-- Add comments to scripts.
-- Test scripts before production use.
-
-## DevOps Real-World Applications
-
-- Automated backup scripts.
-- Application deployment.
-- Log monitoring.
-- User management automation.
-- Disk space monitoring.
-- Server health checks.
-
-## Interview Questions
-
-**Q1. What is Bash scripting?**
-
-Bash scripting is a way to automate Linux commands using script files.
-
-**Q2. What is the purpose of #!/bin/bash?**
-
-It specifies Bash as the interpreter for the script.
-
-**Q3. What is a variable?**
-
-A variable stores data that can be used in a script.
-
-
-# Automated Linux Backup Script
-
-## Project Overview
-
-This project demonstrates how to automate Linux directory backups using Bash scripting.
-
-## Objectives
-
-- Automate directory backups.
-- Create timestamp-based backup files.
-- Compress backup data.
-- Check backup execution status.
-- Maintain backup logs.
-
-## Technologies
-
-- Linux Ubuntu
+- Linux
+- Ubuntu
 - Bash Shell Scripting
-- tar
-- date
-- gzip
+- Git
+- GitHub
+- .NET CLI
 
-## Backup Script
+## How to Use
 
-File: `backup.sh`
-
-```bash
-#!/bin/bash
-
-set -Eeuo pipefail
-
-SOURCE_DIR="$HOME/devops-lab"
-BACKUP_DIR="$HOME/backups"
-LOG_FILE="$BACKUP_DIR/backup.log"
-TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
-BACKUP_FILE="$BACKUP_DIR/backup_$TIMESTAMP.tar.gz"
-
-mkdir -p "$BACKUP_DIR"
-
-echo "Starting backup: $(date)" | tee -a "$LOG_FILE"
-
-if [ ! -d "$SOURCE_DIR" ]; then
-    echo "ERROR: Source directory not found" | tee -a "$LOG_FILE"
-    exit 1
-fi
-
-tar -czf "$BACKUP_FILE" -C "$(dirname "$SOURCE_DIR")" "$(basename "$SOURCE_DIR")"
-
-echo "Backup completed: $BACKUP_FILE" | tee -a "$LOG_FILE"
-echo "Backup process finished successfully" | tee -a "$LOG_FILE"
-```
-
-## How to Execute
+Clone this repository:
 
 ```bash
-chmod +x backup.sh
-./backup.sh
+git clone https://github.com/nirajkumar575/devops-engineering-journey.git
 ```
 
-## Verify Backup
+Navigate to the project directory:
 
 ```bash
-ls -lh ~/backups/
+cd devops-engineering-journey/01-Linux/shell-scripting
 ```
 
-## Verify Backup Contents
+Run a script:
 
 ```bash
-tar -tzf ~/backups/backup_*.tar.gz
+bash 01-server-health-monitoring.sh
 ```
 
-## Real-World DevOps Applications
-
-- Application backup automation.
-- Configuration backup.
-- Database backup workflows.
-- Disaster recovery preparation.
-- Scheduled backup using cron.
-
-## Learning Outcomes
-
-- Bash automation.
-- Linux directory management.
-- Archive and compression.
-- Logging and error handling.
-- Backup verification.
-
-
-
-
-## 8. Cron Jobs and Task Scheduling
-
-### What is Cron?
-
-Cron is a time-based job scheduler in Linux. It allows administrators to execute commands and scripts automatically at scheduled intervals.
-
-### Common Cron Commands
-
-| Command | Description |
-|---|---|
-| `crontab -l` | List current user's cron jobs |
-| `crontab -e` | Edit cron jobs |
-| `crontab -r` | Remove all cron jobs |
-| `systemctl status cron` | Check cron service status |
-
-### Cron Syntax
+Check script syntax:
 
 ```bash
-* * * * * command
+bash -n script-name.sh
 ```
 
-The five fields represent:
+## Learning Objectives
 
-| Field | Meaning |
-|---|---|
-| 1st `*` | Minute (0–59) |
-| 2nd `*` | Hour (0–23) |
-| 3rd `*` | Day of month (1–31) |
-| 4th `*` | Month (1–12) |
-| 5th `*` | Day of week (0–7) |
+Through these projects, I am practicing:
 
-### Cron Job Examples
+- Linux command-line operations.
+- Bash scripting fundamentals.
+- Linux user administration.
+- File and directory management.
+- Backup automation.
+- Log analysis.
+- Server monitoring.
+- Git and GitHub workflows.
+- Application deployment automation.
 
-```bash
-# Run every minute
-* * * * * echo "Cron is running" >> ~/cron.log
+## Future Improvements
 
-# Run every day at 2:00 AM
-0 2 * * * /home/niraj/devops-lab/backup.sh
+- Email alerts for server health issues.
+- Automated scheduled backups using Cron.
+- Advanced error handling and logging.
+- Remote server monitoring using SSH.
+- Improved deployment automation.
+- Integration with CI/CD pipelines.
 
-# Run every Sunday at midnight
-0 0 * * 0 echo "Weekly task executed" >> ~/weekly.log
+## Author
 
-# Run every hour
-0 * * * * echo "Hourly task executed" >> ~/hourly.log
-```
+**Niraj Kumar**
 
-### DevOps Use Cases
+GitHub: https://github.com/nirajkumar575
 
-- Automated application backups.
-- Log cleanup and rotation.
-- Scheduled health checks.
-- Database backup scheduling.
-- Automated maintenance tasks.
+DevOps Engineering Learning Journey
 
-### Best Practices
+---
 
-1. Use absolute paths in cron jobs.
-2. Redirect output to log files.
-3. Test scripts manually before scheduling.
-4. Avoid scheduling duplicate jobs.
-5. Monitor cron execution logs.
-
-### Interview Questions
-
-**Q1. What is Cron in Linux?**
-
-Cron is a time-based job scheduler used to automate repetitive tasks.
-
-**Q2. Which command edits cron jobs?**
-
-`crontab -e`
-
-**Q3. How do you list scheduled cron jobs?**
-
-`crontab -l`
-
-**Q4. What does `0 2 * * *` mean?**
-
-It runs a task every day at 2:00 AM.
-
-**Q4. What is an exit status?**
-
-It indicates whether a command succeeded or failed. Usually 0 means success and non-zero means failure.
-
-**Q5. What is the difference between for and while loops?**
-
-A for loop iterates over a list or range, while a while loop runs as long as a condition remains true.
+*This repository is continuously updated as I learn and practice Linux and DevOps engineering.*
